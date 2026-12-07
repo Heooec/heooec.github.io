@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CNC 실기 연습실: 컴퓨터응용선반기능사·컴퓨터응용밀링기능사 공개도면으로 NC 프로그램 작성, FANUC 시뮬레이션, 자동 채점까지 연습합니다.">
+<meta name="theme-color" content="#023a38">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CNC 실기 연습실 · 선반기능사 / 밀링기능사">
+<meta property="og:description" content="공개도면으로 NC 프로그램을 쓰고 시뮬레이션·자동 채점까지. 선반기능사와 밀링기능사 중 공부할 과정을 고르세요.">
+<meta property="og:url" content="https://heooec.github.io/">
+<title>CNC 실기 연습실 · 선반기능사 / 밀링기능사</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23023a38'/%3E%3Cpath d='M5 12.5h8.5v-3h5v3H27v7h-8.5v3h-5v-3H5z' fill='%239cd14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 디자인: 선반·밀링 사이트와 같은 초록 그라데이션 (DESIGN.md) */
+:root {
+  --bg: #f7faf5; --panel: #ffffff; --text: #0e1819; --muted: #5f6b65; --line: #e3ebe0;
+  --deep: #023a38; --forest: #1b553c; --leaf: #6ba74d; --lime: #9cd14e;
+  --grad-hero: linear-gradient(135deg, #023a38 0%, #1b553c 30%, #2e6c43 55%, #6ba74d 80%, #ade347 100%);
+  --grad-dark: linear-gradient(155deg, #023a38 0%, #1b553c 45%, #2e6c43 80%, #427943 105%);
+  --grad-btn: linear-gradient(90deg, #8cc84b 0%, #c4e58a 100%);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --pill: 9999px;
+  --shadow-lg: 0 24px 48px -12px rgba(27, 85, 60, .18), 0 2px 6px rgba(27, 85, 60, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a1411; --panel: #11201b; --text: #e4efe7; --muted: #9bb2a5; --line: #21372e;
+    --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .3); }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font: 15px/1.6 var(--font); background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.3; margin: 0 0 .5em; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.rule { display: block; width: 48px; height: 3px; border-radius: 3px; background: var(--lime); margin-bottom: 16px; }
+
+/* 머리글: 첫 화면 그라데이션 위에 투명하게 */
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 12px 24px; padding-top: max(12px, env(safe-area-inset-top)); color: #fff; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
+.brand b { font-weight: 600; }
+.logo { width: 32px; height: 32px; border-radius: 50%; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 12h9v-3h6v3h9v8h-9v3h-6v-3H4z' fill='%23023a38'/%3E%3C/svg%3E") center/68% no-repeat; box-shadow: 0 0 0 3px rgba(255, 255, 255, .16); }
+
+/* 첫 화면 */
+.hx { position: relative; overflow: hidden; background: var(--grad-hero); color: #fff; padding: 116px 0 150px; }
+.hx-in { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; gap: 34px; }
+.hx h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 20px; }
+.hx-lead { font-size: 1.08rem; color: #d6e8cf; max-width: 40em; margin: 0; }
+.hx-lead b { color: #fff; }
+.wave { --wave-h: 150px; position: relative; z-index: 1; display: block; width: 100%; height: var(--wave-h); margin-top: calc(2px - var(--wave-h)); pointer-events: none; }
+.leaf { position: absolute; z-index: 1; width: 54px; height: 54px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #e0f5a8 0%, #9cd14e 45%, #4f8c3e 100%); box-shadow: inset -6px -8px 14px rgba(2, 58, 56, .28); pointer-events: none; animation: leaf 7s ease-in-out infinite; }
+.leaf::after { content: ''; position: absolute; left: 14%; top: 14%; width: 100%; height: 2px; background: rgba(255, 255, 255, .45); transform: rotate(45deg); transform-origin: 0 0; }
+.leaf.l1 { width: 120px; height: 120px; left: max(2vw, calc(50% - 120px)); bottom: 40px; transform: rotate(-20deg); filter: blur(5px); opacity: .9; }
+.leaf.l2 { right: 6vw; top: 52%; transform: rotate(30deg); animation-delay: -2s; }
+.leaf.l3 { left: 46%; top: 18%; width: 34px; height: 34px; transform: rotate(70deg); opacity: .85; animation-delay: -4s; }
+@keyframes leaf { 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } .course, .cl a { transition: none; } }
+
+/* 과정 카드 두 장 */
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.course { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 24px 30px 26px; border-radius: 40px; background: linear-gradient(180deg, #f4faef 0%, #dcecd2 100%); color: var(--deep); box-shadow: 0 0 0 8px rgba(255, 255, 255, .12), 0 40px 70px -28px rgba(2, 58, 56, .75); transition: transform .2s, box-shadow .2s; }
+.course:hover { transform: translateY(-4px); box-shadow: 0 0 0 8px rgba(255, 255, 255, .22), 0 48px 80px -26px rgba(2, 58, 56, .85); }
+.course.last { box-shadow: 0 0 0 8px rgba(196, 229, 138, .55), 0 40px 70px -28px rgba(2, 58, 56, .75); }
+.course-last { position: absolute; top: 18px; right: 24px; z-index: 1; padding: 3px 12px; border-radius: var(--pill); background: var(--deep); color: var(--lime); font-size: .76rem; font-weight: 600; }
+.course-art { display: block; height: 136px; margin: 0 0 12px; padding: 12px 10px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1px rgba(2, 58, 56, .06); }
+.course-art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 9px rgba(2, 58, 56, .22)); }
+.course-kind { font-size: .76rem; font-weight: 600; letter-spacing: .08em; color: var(--forest); }
+.course h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.02em; margin: 0; }
+.course h2 a { color: inherit; text-decoration: none; }
+.course-desc { margin: 2px 0 14px; font-size: .92rem; color: #33443c; }
+/* 바로 가기 목록 */
+.cl { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.cl a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 20px; background: rgba(255, 255, 255, .72); color: var(--deep); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(2, 58, 56, .08); transition: background-color .15s, box-shadow .15s; }
+.cl a:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--leaf); }
+.cl-t b { display: block; font-size: .98rem; font-weight: 600; }
+.cl-t small { display: block; font-size: .8rem; color: #4b5a53; line-height: 1.45; }
+.cl-p { padding: 2px 11px; border-radius: var(--pill); background: #e3eedc; color: #3d4a44; font-size: .78rem; white-space: nowrap; }
+.cl-p b { color: var(--deep); }
+.cl-p.has { background: var(--lime); color: var(--deep); }
+.cl a i { font-style: normal; color: var(--leaf); font-weight: 700; }
+.go { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border-radius: var(--pill); background: var(--grad-dark); color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; transition: box-shadow .15s; }
+.go:hover { box-shadow: 0 10px 20px -10px rgba(2, 58, 56, .9); }
+
+/* 아래 안내 */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px 56px; }
+.sec { margin-top: 64px; }
+.sec-h { margin-bottom: 24px; }
+.sec-h h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; margin: 0 0 6px; }
+.sec-h p { margin: 0; color: var(--muted); }
+.sec-h .rule { background: linear-gradient(90deg, var(--leaf), var(--lime)); }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.how > div { border-radius: 36px; padding: 28px 28px 30px; background: var(--panel); box-shadow: var(--shadow-lg); }
+.how small { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .12em; color: var(--leaf); margin-bottom: 4px; }
+.how h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.how p { margin: 0; color: var(--muted); font-size: .93rem; }
+.how .dark { background: var(--grad-dark); color: #fff; }
+.how .dark small { color: var(--lime); }
+.how .dark p { color: #d6e8cf; }
+.note { margin: 28px 0 0; padding: 16px 22px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: .92rem; }
+.note b { color: var(--text); }
+.foot { margin-top: 40px; font-size: .86rem; color: var(--muted); text-align: center; }
+.foot a { color: inherit; }
+
+@media (max-width: 860px) {
+  .hx { padding: 90px 0 110px; }
+  .hx-in { gap: 22px; padding: 0 20px; }
+  .wave { --wave-h: 90px; }
+  .leaf.l1 { width: 80px; height: 80px; left: 4vw; bottom: 30px; }
+  .leaf.l3 { display: none; }
+  .courses { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .course { padding: 20px 18px 22px; border-radius: 30px; }
+  .course-art { height: 100px; border-radius: 22px; padding: 8px; }
+  .course-last { top: 14px; right: 16px; }
+  .how { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .how > div { border-radius: 26px; padding: 20px 20px 22px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+  .top { padding: 8px 12px; }
+  .logo { width: 28px; height: 28px; }
+  .wrap { padding: 0 14px 40px; }
+  .sec { margin-top: 44px; }
+  .cl a { gap: 8px; padding: 9px 12px; border-radius: 16px; }
+  .cl a i { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true"></span><span>CNC <b>실기 연습실</b></span></a>
+</header>
+<main>
+  <section class="hx">
+    <div class="hx-in">
+      <div>
+        <span class="rule"></span>
+        <h1>어떤 과정을 공부할까요?</h1>
+        <p class="hx-lead"><b>컴퓨터응용선반기능사</b>와 <b>컴퓨터응용밀링기능사</b> 실기를 공개도면으로 연습합니다. 도면 읽기부터 NC 프로그램 작성, 시뮬레이션, 자동 채점까지 한 곳에서 할 수 있어요.</p>
+      </div>
+      <div class="courses">
+        <article class="course" data-site="lathe">
+          <span class="course-last" hidden>최근 연습</span>
+          <a class="course-art" href="https://heooec.github.io/cnc-lathe-practice/" tabindex="-1" aria-hidden="true"><img src="img/lathe.svg" alt=""></a>
+          <small class="course-kind">국가기술자격 · CNC 선반</small>
+          <h2><a href="https://heooec.github.io/cnc-lathe-practice/">컴퓨터응용선반기능사</a></h2>
+          <p class="course-desc">둥근 축을 깎는 CNC 선반 — FANUC 선반 시뮬레이터로 가공·채점</p>
+          <ul class="cl">
+            <li><a href="https://heooec.github.io/cnc-lathe-practice/#/basic"><span class="cl-t"><b>CNC 선반과 친해지기</b><small>황삭 G71 · 정삭 G70 · 홈 G75 · 나사 G76 빈칸 채우기</small></span><span class="cl-p" data-p="lathe-drill"><b>0</b> / 12</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://heooec.github.io/cnc-lathe-practice/#/gn"><span class="cl-t"><b>기능사 도면 도전</b><small>공개도면 30개 · 퀴즈 · 프로그램 작성 · 자동 채점</small></span><span class="cl-p" data-p="lathe-gn"><b>0</b> / 30</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://heooec.github.io/cnc-lathe-practice/#/sg"><span class="cl-t"><b>산업기사 도면 도전</b><small>컴퓨터응용가공산업기사 CNC 선반 도면 20개</small></span><span class="cl-p" data-p="lathe-sg"><b>0</b> / 20</span><i aria-hidden="true">→</i></a></li>
+          </ul>
+          <a class="go" href="https://heooec.github.io/cnc-lathe-practice/">선반 연습실 들어가기 →</a>
+        </article>
+        <article class="course" data-site="mill">
+          <span class="course-last" hidden>최근 연습</span>
+          <a class="course-art" href="https://heooec.github.io/cnc-milling-practice/" tabindex="-1" aria-hidden="true"><img src="img/mill.svg" alt=""></a>
+          <small class="course-kind">국가기술자격 · 머시닝센터</small>
+          <h2><a href="https://heooec.github.io/cnc-milling-practice/">컴퓨터응용밀링기능사</a></h2>
+          <p class="course-desc">평평한 블록을 깎는 머시닝센터 — 깊이 색 시뮬레이터로 가공·채점</p>
+          <ul class="cl">
+            <li><a href="https://heooec.github.io/cnc-milling-practice/#/basic"><span class="cl-t"><b>밀링과 친해지기</b><small>직선 G01 · 원호 G02/G03 · 공구경 보정 G41 · 드릴 사이클 빈칸 채우기</small></span><span class="cl-p" data-p="mill-drill"><b>0</b> / 12</span><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://heooec.github.io/cnc-milling-practice/#/list"><span class="cl-t"><b>기능사 도면 도전</b><small>공개도면 30개 · 퀴즈 · 프로그램 작성 · 자동 채점</small></span><span class="cl-p" data-p="mill-gn"><b>0</b> / 30</span><i aria-hidden="true">→</i></a></li>
+            <li><a id="invLink" href="https://heooec.github.io/cnc-milling-practice/#/d/1/inv"><span class="cl-t"><b>인벤터 따라하기</b><small>도면 30개를 인벤터로 그리는 단계별 안내 · 체적으로 확인</small></span><span class="cl-p" data-p="mill-inv"><b>0</b> / 30</span><i aria-hidden="true">→</i></a></li>
+          </ul>
+          <a class="go" href="https://heooec.github.io/cnc-milling-practice/">밀링 연습실 들어가기 →</a>
+        </article>
+      </div>
+    </div>
+    <i class="leaf l1" aria-hidden="true"></i><i class="leaf l2" aria-hidden="true"></i><i class="leaf l3" aria-hidden="true"></i>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0,70 C220,140 430,30 720,62 C1010,94 1190,150 1440,48 L1440,150 L0,150 Z" style="fill:var(--bg)"/></svg>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-h"><span class="rule"></span><h2>두 과정 모두 이렇게 연습해요</h2><p>처음이라면 '친해지기'부터 시작하세요.</p></div>
+      <div class="how">
+        <div class="dark"><small>STEP 01</small><h3>친해지기</h3><p>G코드를 하나씩, 프로그램의 빈칸(□)을 채우며 익힙니다.</p></div>
+        <div><small>STEP 02</small><h3>도면 도전</h3><p>공개도면을 읽고 퀴즈를 푼 뒤 NC 프로그램을 직접 씁니다.</p></div>
+        <div><small>STEP 03</small><h3>시뮬레이션 · 채점</h3><p>가공 과정을 눈으로 보고, 결과를 도면과 비교해 바로 점수를 받습니다.</p></div>
+      </div>
+      <p class="note"><b>기록은 이 기기의 브라우저에 저장돼요.</b> 로그인 없이 바로 쓸 수 있고, 같은 기기·같은 브라우저에서 이어서 할 수 있어요. 위 카드의 숫자는 지금까지 통과(정답)한 개수입니다.</p>
+    </section>
+    <p class="foot"><a href="https://heooec.github.io/cnc-lathe-practice/">CNC 선반 실기 연습실</a> · <a href="https://heooec.github.io/cnc-milling-practice/">컴퓨터응용밀링기능사 실기 연습실</a></p>
+  </div>
+</main>
+<script>
+// 두 연습실은 같은 주소(heooec.github.io)라 브라우저 저장소를 함께 읽을 수 있다.
+//   선반 'cnc:' (best:N 기능사, best:sgN 산업기사, best:drill:ID 친해지기)
+//   밀링 'mct:' (best:millN 기능사, best:drill:ID 친해지기, inv:millN 인벤터 따라하기)
+(function () {
+  var INV_N = [12, 12, 8, 8, 12, 8, 8, 11, 8, 8, 12, 11, 12, 13, 12, 11, 12, 12, 12, 12, 12, 8, 11, 12, 12, 11, 12, 12, 12, 12];
+  var keys = [];
+  try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { /* 저장소를 못 쓰면 0 */ }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function passed(re) { return keys.filter(function (k) { return re.test(k) && (get(k) || {}).pass; }).length; }
+  var inv = 0, next = 0, started = false;
+  for (var n = 1; n <= 30; n++) {
+    var s = get('mct:inv:mill' + n), done = s && s.done ? Object.keys(s.done).length : 0;
+    if (s) started = true;
+    if (done >= INV_N[n - 1]) inv++;
+    else if (!next) next = n;
+  }
+  var val = {
+    'lathe-drill': passed(/^cnc:best:drill:/), 'lathe-gn': passed(/^cnc:best:\d+$/), 'lathe-sg': passed(/^cnc:best:sg\d+$/),
+    'mill-drill': passed(/^mct:best:drill:/), 'mill-gn': passed(/^mct:best:mill\d+$/), 'mill-inv': inv
+  };
+  document.querySelectorAll('[data-p]').forEach(function (el) {
+    var v = val[el.dataset.p] || 0;
+    el.querySelector('b').textContent = v;
+    el.classList.toggle('has', v > 0);
+  });
+  if (started && next) document.getElementById('invLink').href = 'https://heooec.github.io/cnc-milling-practice/#/d/' + next + '/inv';
+  // 최근에 들어간 과정 표시 (이 첫 페이지에서 누른 카드)
+  var last = null;
+  try { last = localStorage.getItem('home:last'); } catch (e) { /* */ }
+  document.querySelectorAll('.course').forEach(function (c) {
+    if (c.dataset.site === last) { c.classList.add('last'); c.querySelector('.course-last').hidden = false; }
+    c.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) { try { localStorage.setItem('home:last', c.dataset.site); } catch (e) { /* */ } }
+    });
+  });
+})();
+</script>
+</body>
+</html>
